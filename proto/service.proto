@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package example;
+
+service GreeterService {
+  rpc SayHello (HelloRequest) returns (HelloResponse) {}
+  rpc SayHelloStream (HelloRequest) returns (stream HelloResponse) {}
+  rpc SayHelloBidirectional (stream HelloRequest) returns (stream HelloResponse) {}
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+  int32 count = 2;
+}
