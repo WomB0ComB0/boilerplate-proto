@@ -3,12 +3,12 @@
   "type": "commonjs",
   "private": true,
   "scripts": {
-    "proto": "grpc_tools_node_protoc --js_out=import_style=commonjs,binary:./src/generated --grpc_out=grpc_js:./src/generated --plugin=protoc-gen-grpc=./node_modules/.bin/grpc_tools_node_protoc_plugin -I ./proto proto/*.proto && grpc_tools_node_protoc --plugin=protoc-gen-ts=./node_modules/.bin/protoc-gen-ts --ts_out=grpc_js:./src/generated -I ./proto proto/*.proto",
-    "build": "npm run proto && tsc",
-    "server": "ts-node src/server.ts",
-    "client": "ts-node src/client.ts",
-    "dev:server": "nodemon --exec ts-node src/server.ts",
-    "dev:client": "nodemon --exec ts-node src/client.ts"
+    "proto": "mkdir -p src/generated && grpc_tools_node_protoc --js_out=import_style=commonjs,binary:./src/generated --grpc_out=grpc_js:./src/generated --plugin=protoc-gen-grpc=./node_modules/.bin/grpc_tools_node_protoc_plugin -I ./proto proto/*.proto && grpc_tools_node_protoc --plugin=protoc-gen-ts=./node_modules/.bin/protoc-gen-ts --ts_out=grpc_js:./src/generated -I ./proto proto/*.proto",
+    "build": "bun run proto && tsc",
+    "server": "bun src/server.ts",
+    "client": "bun src/client.ts",
+    "dev:server": "bun src/server.ts",
+    "dev:client": "bun src/client.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
